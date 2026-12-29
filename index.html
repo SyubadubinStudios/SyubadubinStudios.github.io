@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syubadubin Studios — Katalog Game 3D Interaktif dari Bogor, Indonesia</title>
+  <meta name="description" content="Jelajahi 27 game indie karya Syubadubin Studios dari Bogor, Indonesia dengan etalase 3D interaktif, galeri screenshot, dan unduhan gratis lintas platform (.NET 10)." />
+  <meta property="og:title" content="Syubadubin Studios — 3D Interactive Game Showcase" />
+  <meta property="og:description" content="27 game indie penuh budaya Nusantara dari Bogor, Indonesia. Dibuat dengan imajinasi, dimainkan dengan seru." />
+  <meta property="og:image" content="https://syubadubinstudios.github.io/assets/logo-syubadubin.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="icon" type="image/png" href="assets/logo-syubadubin.png" />
+
+  <!-- Premium Typography (Zero banned fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Live Three.js WebGL 3D Nusantara Backdrop -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Detached Fluid Island Navigation -->
+  <header class="nav-shell" role="banner">
+    <nav class="fluid-island" aria-label="Primary Navigation">
+      <a href="#top" class="brand-chip" aria-label="Syubadubin Studios Home">
+        <span class="brand-avatar">
+          <img src="assets/logo-syubadubin.png" alt="Syubadubin Studios" width="32" height="32" />
+        </span>
+        <span class="brand-wordmark">SYUBADUBIN</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#stage" data-i18n="nav.stage">Panggung 3D</a></li>
+        <li><a href="#catalog" data-i18n="nav.catalog">27 Game</a></li>
+        <li><a href="#about" data-i18n="nav.about">Studio</a></li>
+        <li><a href="#support" data-i18n="nav.support">Donasi</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="https://github.com/SyubadubinStudios" target="_blank" rel="noopener noreferrer" class="island-gh-link" aria-label="GitHub Syubadubin Studios">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+          </svg>
+        </a>
+
+        <button type="button" class="hamburger-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-overlay" aria-label="Toggle Menu">
+          <span class="ham-line ham-line-1"></span>
+          <span class="ham-line ham-line-2"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-Screen Glassmorphic Mobile Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
+    <div class="mobile-overlay-inner">
+      <p class="eyebrow-pill" data-i18n="nav.eyebrow">SYUBADUBIN STUDIOS · BOGOR</p>
+      <nav class="mobile-nav-list">
+        <a href="#stage" class="mobile-nav-item" style="--stagger: 1" data-i18n="nav.stage">Panggung 3D</a>
+        <a href="#catalog" class="mobile-nav-item" style="--stagger: 2" data-i18n="nav.catalog">27 Game</a>
+        <a href="#about" class="mobile-nav-item" style="--stagger: 3" data-i18n="nav.about">Studio</a>
+        <a href="#support" class="mobile-nav-item" style="--stagger: 4" data-i18n="nav.support">Donasi</a>
+        <a href="https://github.com/SyubadubinStudios" target="_blank" rel="noopener noreferrer" class="mobile-nav-item" style="--stagger: 5">GitHub ↗</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO + INTERACTIVE 3D ORBITAL STAGE -->
+    <section id="stage" class="hero-stage-section">
+      <div class="container">
+        <div class="hero-header reveal">
+          <div class="eyebrow-row">
+            <span class="eyebrow-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">BOGOR, INDONESIA · 27 GAME INDIE · .NET 10</span>
+            </span>
+            <span class="coord-tag">6°35'S · 106°48'E</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.titleLine1">Dunia Game</span>
+            <span class="gradient-word">Syubadubin</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Dibuat dengan imajinasi, dimainkan dengan seru. Geser panggung 3D di bawah ini atau jelajahi seluruh 27 game gratis bertema budaya dan petualangan Nusantara.
+          </p>
+        </div>
+
+        <!-- 3D Deck Controls & Mode Toggle -->
+        <div class="stage-toolbar reveal">
+          <div class="bezel-pill-group" role="tablist" aria-label="3D Deck Scope">
+            <button type="button" class="scope-btn is-active" id="deck-featured-btn" role="tab" aria-selected="true" data-scope="featured">
+              <span data-i18n="stage.featured">Unggulan</span>
+              <span class="count-chip" id="featured-count-chip">9</span>
+            </button>
+            <button type="button" class="scope-btn" id="deck-all-btn" role="tab" aria-selected="false" data-scope="all">
+              <span data-i18n="stage.all">Semua Game</span>
+              <span class="count-chip" id="all-count-chip">27</span>
+            </button>
+          </div>
+
+          <div class="stage-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            <span data-i18n="stage.hint">Geser kartu 3D · Klik tengah untuk galeri</span>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="icon-pill-btn" id="stage-prev" aria-label="Game sebelumnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-pill-btn is-active" id="stage-auto" aria-label="Toggle putar otomatis 3D" title="Auto-Orbit 3D">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <polyline points="21 3 21 9 15 9"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-pill-btn" id="stage-next" aria-label="Game berikutnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- True 3D Interactive Perspective Coverflow Stage -->
+        <div class="stage-3d-viewport" id="stage-viewport" tabindex="0" role="region" aria-label="Interactive 3D Game Carousel">
+          <div class="stage-floor-glow" id="stage-floor-glow" aria-hidden="true"></div>
+          <div class="stage-3d-track" id="stage-track">
+            <!-- Populated dynamically with 3D cartridges -->
+          </div>
+        </div>
+
+        <!-- Double-Bezel Active Game Briefing HUD -->
+        <div class="bezel-shell spotlight-hud reveal" id="spotlight-hud">
+          <div class="bezel-core spotlight-core">
+            <div class="spotlight-meta-col">
+              <div class="spotlight-badges">
+                <span class="mono-badge" id="hud-index">01 / 08</span>
+                <span class="genre-badge" id="hud-genre">—</span>
+                <span class="version-badge" id="hud-version">v1.1.0</span>
+                <span class="status-badge" id="hud-status" hidden></span>
+              </div>
+              <h2 class="spotlight-title" id="hud-title">Nge-Gembel</h2>
+              <p class="spotlight-tagline" id="hud-tagline"></p>
+              <p class="spotlight-desc" id="hud-desc"></p>
+              <div class="platform-row" id="hud-platforms"></div>
+            </div>
+
+            <div class="spotlight-cta-col">
+              <button type="button" class="btn-island btn-primary" id="hud-inspect">
+                <span data-i18n="cta.inspect">Detail &amp; Galeri</span>
+                <span class="btn-orb" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8"/>
+                  </svg>
+                </span>
+              </button>
+
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-island btn-secondary" id="hud-download">
+                <span data-i18n="cta.download">Unduh Gratis</span>
+                <span class="btn-orb" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+                  </svg>
+                </span>
+              </a>
+
+              <div class="stage-dots" id="stage-dots" aria-label="Slide indicators"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO TELEMETRY STRIP -->
+    <section class="metrics-section" aria-label="Studio Highlights">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="bezel-shell reveal">
+            <div class="bezel-core metric-card">
+              <span class="metric-num">27</span>
+              <span class="metric-label" data-i18n="metrics.games">Game Orisinal Nusantara</span>
+            </div>
+          </div>
+          <div class="bezel-shell reveal" style="--delay: 80ms">
+            <div class="bezel-core metric-card">
+              <span class="metric-num">105+</span>
+              <span class="metric-label" data-i18n="metrics.arcade">Judul di Game Machine</span>
+            </div>
+          </div>
+          <div class="bezel-shell reveal" style="--delay: 160ms">
+            <div class="bezel-core metric-card">
+              <span class="metric-num">.NET 10</span>
+              <span class="metric-label" data-i18n="metrics.tech">Windows, Linux, macOS &amp; Android</span>
+            </div>
+          </div>
+          <div class="bezel-shell reveal" style="--delay: 240ms">
+            <div class="bezel-core metric-card">
+              <span class="metric-num">100%</span>
+              <span class="metric-label" data-i18n="metrics.free">Gratis &amp; Open Source</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE 27-GAME ASYMMETRICAL BENTO CATALOG -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow-pill" data-i18n="catalog.eyebrow">KATALOG LENGKAP · 27 JUDUL</span>
+          <h2 class="section-title" data-i18n="catalog.title">Jelajahi Semua Game Syubadubin</h2>
+          <p class="section-lead" data-i18n="catalog.lead">
+            Arahkan kursor untuk efek kedalaman 3D, saring berdasarkan genre atau platform, lalu klik kartu mana saja untuk melihat galeri screenshot dan fitur lengkapnya.
+          </p>
+        </div>
+
+        <!-- Double-Bezel Search & Filter Command Bar -->
+        <div class="bezel-shell filter-bar-shell reveal">
+          <div class="bezel-core filter-bar">
+            <div class="search-field">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input type="search" id="catalog-search" placeholder="Cari game, genre, karakter, lokasi..." autocomplete="off" />
+            </div>
+
+            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter genre">
+              <button type="button" class="filter-pill is-active" data-cat="all" data-i18n="filter.all">Semua</button>
+              <button type="button" class="filter-pill" data-cat="openworld-3d" data-i18n="filter.openworld">3D &amp; Eksplorasi</button>
+              <button type="button" class="filter-pill" data-cat="action" data-i18n="filter.action">Aksi &amp; Pertarungan</button>
+              <button type="button" class="filter-pill" data-cat="strategy-sim" data-i18n="filter.strategy">Strategi &amp; Simulasi</button>
+              <button type="button" class="filter-pill" data-cat="kids-creative" data-i18n="filter.kids">Anak &amp; Kreatif</button>
+              <button type="button" class="filter-pill" data-cat="arcade-mp" data-i18n="filter.arcade">Arcade &amp; Co-op</button>
+            </div>
+
+            <div class="filter-right">
+              <button type="button" class="android-toggle" id="android-filter" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                  <path d="M11 17h2"/>
+                </svg>
+                <span>Android</span>
+              </button>
+              <span class="catalog-counter" id="catalog-counter">27 / 27</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Bento 3D Tilt Grid -->
+        <div class="bento-grid" id="catalog-grid">
+          <!-- Populated dynamically with 27 3D-tilt Double-Bezel game cards -->
+        </div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <p data-i18n="catalog.empty">Tidak ada game yang cocok dengan pencarianmu.</p>
+          <button type="button" class="btn-island btn-secondary" id="reset-filters">
+            <span data-i18n="catalog.reset">Tampilkan Semua 27 Game</span>
+            <span class="btn-orb" aria-hidden="true">↺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SYUBADUBIN STUDIOS -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-split">
+          <!-- Left: Interactive 3D Emblem Medallion -->
+          <div class="about-emblem-col reveal">
+            <div class="bezel-shell emblem-stage-shell">
+              <div class="bezel-core emblem-stage-core tilt-surface" id="studio-emblem-card">
+                <div class="tilt-glare" aria-hidden="true"></div>
+                <div class="emblem-halo" aria-hidden="true"></div>
+                <img src="assets/logo-syubadubin.png" alt="Logo Syubadubin Studios" class="emblem-logo-3d" width="280" height="280" />
+                <div class="emblem-caption">
+                  <span class="mono-badge">EST. BOGOR · JAWA BARAT</span>
+                  <span class="emblem-motto" data-i18n="about.motto">Dari Bogor untuk Dunia 🇮🇩</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Story + 4 Pillars -->
+          <div class="about-content-col reveal" style="--delay: 120ms">
+            <span class="eyebrow-pill" data-i18n="about.eyebrow">TENTANG STUDIO</span>
+            <h2 class="section-title" data-i18n="about.title">Imajinasi Tanpa Batas Usia</h2>
+            <p class="about-text" data-i18n="about.p1">
+              <strong>Syubadubin Studios</strong> adalah studio game indie dari <strong>Bogor, Jawa Barat</strong> yang didirikan oleh <strong>Ariana Mischa Fadhila</strong> — membuktikan bahwa ide game luar biasa bisa lahir dari siapa saja, di usia berapa saja.
+            </p>
+            <p class="about-text" data-i18n="about.p2">
+              Bersama <strong>Raihanna Feyza Jasmine</strong>, kami meramu budaya Nusantara, cerita rakyat, kehidupan kampung sehari-hari, hingga humor lokal menjadi game lintas platform yang seru, ramah keluarga, dan bisa dimainkan siapa saja secara gratis.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="bezel-shell">
+                <div class="bezel-core pillar-card">
+                  <span class="pillar-num">01</span>
+                  <h3 data-i18n="about.pillar1Title">Kaya Budaya Nusantara</h3>
+                  <p data-i18n="about.pillar1Desc">Dari wayang, batik, gamelan, dan pamali gunung hingga angkot Bogor &amp; warung kampung.</p>
+                </div>
+              </div>
+              <div class="bezel-shell">
+                <div class="bezel-core pillar-card">
+                  <span class="pillar-num">02</span>
+                  <h3 data-i18n="about.pillar2Title">Lintas Platform .NET 10</h3>
+                  <p data-i18n="about.pillar2Desc">Berjalan mulus di Windows, Linux, macOS, serta banyak judul hadir di Android &amp; iOS.</p>
+                </div>
+              </div>
+              <div class="bezel-shell">
+                <div class="bezel-core pillar-card">
+                  <span class="pillar-num">03</span>
+                  <h3 data-i18n="about.pillar3Title">Dwibahasa ID &amp; EN</h3>
+                  <p data-i18n="about.pillar3Desc">Sebagian besar game bisa dimainkan dalam Bahasa Indonesia maupun Bahasa Inggris.</p>
+                </div>
+              </div>
+              <div class="bezel-shell">
+                <div class="bezel-core pillar-card">
+                  <span class="pillar-num">04</span>
+                  <h3 data-i18n="about.pillar4Title">Aman &amp; Bebas Pay-to-Win</h3>
+                  <p data-i18n="about.pillar4Desc">Tanpa gacha berbayar, bisa dimainkan offline, dan terbuka di GitHub untuk komunitas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT / DONATE SECTION -->
+    <section id="support" class="support-section">
+      <div class="container">
+        <div class="bezel-shell support-shell reveal">
+          <div class="bezel-core support-core">
+            <div class="support-copy">
+              <span class="eyebrow-pill" data-i18n="support.eyebrow">DONASI &amp; DUKUNGAN</span>
+              <h2 class="section-title" data-i18n="support.title">Dukung Perjalanan Syubadubin Studios</h2>
+              <p class="about-text" data-i18n="support.desc">
+                Seluruh 27 game kami tersedia <strong>gratis dan open source</strong>. Kamu bisa mendukung pengembangan game Nusantara berikutnya dengan berdonasi lewat <strong>PayPal</strong> — cukup klik tombol di bawah atau scan QR di samping!
+              </p>
+              <div class="support-note">
+                <span class="mono-badge">PAYPAL · QR CODE</span>
+                <span data-i18n="support.qrHint">Scan QR dengan kamera ponsel atau klik langsung tombol Donasi PayPal.</span>
+              </div>
+              <div class="support-actions">
+                <a href="https://www.paypal.com/ncp/payment/H6F2L8C8BJSYA" target="_blank" rel="noopener noreferrer" class="btn-island btn-donate">
+                  <span data-i18n="support.donate">Donasi via PayPal</span>
+                  <span class="btn-orb" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-7-4.5-9.2-8.7C1.2 9.2 3 5.5 6.8 5.5c2 0 3.6 1 5.2 2.8 1.6-1.8 3.2-2.8 5.2-2.8 3.8 0 5.6 3.7 4 6.8C19 16.5 12 21 12 21z"/>
+                    </svg>
+                  </span>
+                </a>
+                <a href="https://github.com/SyubadubinStudios" target="_blank" rel="noopener noreferrer" class="btn-island btn-secondary">
+                  <span data-i18n="support.github">Kunjungi GitHub Kami</span>
+                  <span class="btn-orb" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17L17 7M9 7h8v8"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <a href="https://www.paypal.com/ncp/payment/H6F2L8C8BJSYA" target="_blank" rel="noopener noreferrer" class="support-media tilt-surface" id="donate-qr-card" aria-label="Donasi via PayPal — Scan QR Syubadubin Studios">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <img src="assets/donate-syubadubin.png" alt="Donasi untuk Syubadubin Studios via PayPal QR" loading="lazy" />
+              <span class="qr-overlay-pill" data-i18n="support.qrOverlay">Scan QR atau Klik untuk Donasi PayPal ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-syubadubin.png" alt="Syubadubin Studios" width="36" height="36" />
+        <div>
+          <strong>Syubadubin Studios</strong>
+          <p data-i18n="footer.made">Dibuat dengan bangga di Bogor, Indonesia 🇮🇩</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.paypal.com/ncp/payment/H6F2L8C8BJSYA" target="_blank" rel="noopener noreferrer" data-i18n="support.donate">Donasi via PayPal</a>
+        <a href="https://github.com/SyubadubinStudios" target="_blank" rel="noopener noreferrer">GitHub Organization</a>
+        <a href="https://github.com/SyubadubinStudios/.github" target="_blank" rel="noopener noreferrer">Profile README</a>
+        <a href="#catalog" data-i18n="nav.catalog">27 Game</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D GAME INSPECTOR & MULTI-SCREENSHOT GALLERY MODAL -->
+  <div class="modal-backdrop" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="bezel-shell modal-shell">
+      <div class="bezel-core modal-core">
+        <button type="button" class="modal-close-btn" id="modal-close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+
+        <div class="modal-layout">
+          <!-- Left: Interactive Screenshot Gallery -->
+          <div class="modal-gallery-col">
+            <div class="gallery-stage">
+              <img id="modal-main-img" src="" alt="" />
+              <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Gambar sebelumnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Gambar berikutnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button type="button" class="gallery-zoom-btn" id="gallery-zoom" aria-label="Perbesar gambar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </button>
+            </div>
+            <p class="gallery-caption" id="modal-caption"></p>
+            <div class="gallery-thumbs" id="modal-thumbs"></div>
+          </div>
+
+          <!-- Right: Full Description, Features & Downloads -->
+          <div class="modal-info-col">
+            <div class="spotlight-badges">
+              <span class="genre-badge" id="modal-genre"></span>
+              <span class="version-badge" id="modal-version"></span>
+              <span class="status-badge" id="modal-status" hidden></span>
+            </div>
+
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-tagline" id="modal-tagline"></p>
+            <p class="modal-summary" id="modal-summary"></p>
+
+            <div class="modal-meta-row">
+              <div>
+                <span class="meta-label" data-i18n="modal.platforms">Platform</span>
+                <div class="platform-row" id="modal-platforms"></div>
+              </div>
+              <div>
+                <span class="meta-label" data-i18n="modal.creators">Kreator</span>
+                <p class="meta-value" id="modal-creators"></p>
+              </div>
+            </div>
+
+            <div class="modal-cta-row">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-island btn-primary" id="modal-download">
+                <span data-i18n="cta.downloadRelease">Unduh Rilis Terbaru</span>
+                <span class="btn-orb" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+                  </svg>
+                </span>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-island btn-secondary" id="modal-repo">
+                <span data-i18n="cta.viewRepo">Repositori GitHub</span>
+                <span class="btn-orb" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="modal-features-block">
+              <span class="meta-label" data-i18n="modal.features">Fitur Utama</span>
+              <ul class="modal-features-list" id="modal-features"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="modal-close-btn lightbox-close" id="lightbox-close" aria-label="Tutup Lightbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
